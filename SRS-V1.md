@@ -102,9 +102,9 @@ Instructor/student prompt: Choose meaningful actor-goal interactions; one use ca
 **Related FRs:** [ FR-05, FR-06, FR-07, FR-11 ]
 
 ### UC-02: [ Track Parcel Status ]  
-**Primary actor:** [ Sender (Customer) ]   Trigger: [ Sender requests to check a parcel's delivery status. ]  
-**Preconditions:** [ A parcel record exists, and the sender is authorized to access its tracking information. ]  
-**Main success flow:** 1. [ Sender opens the parcel tracking page. ] 2. [ Sender selects an existing parcel order. ] 3. [ System retrieves the parcel's latest tracking information. ] 4. [ System displays the current status and available tracking history. ]  
+**Primary actor:** [ Customer ]   Trigger: [ Customer requests to check a parcel's delivery status. ]  
+**Preconditions:** [ A parcel record exists. ]  
+**Main success flow:** 1. [ Customer opens the parcel tracking page. ] 2. [ Customer selects an existing parcel order. ] 3. [ System retrieves the parcel's latest tracking information. ] 4. [ System displays the current status and available tracking history. ]  
 **Alternate :** A1: Parcel record cannot be found → System displays an error message.  
 **Alternate :** A2: No tracking updates are available → System displays the existing parcel status without additional tracking history.  
 **Postconditions:** [ Sender views the available parcel tracking information. No parcel information is modified. ]  
