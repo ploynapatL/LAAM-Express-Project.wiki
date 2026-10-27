@@ -110,6 +110,14 @@ Instructor/student prompt: Choose meaningful actor-goal interactions; one use ca
 **Postconditions:** [ Sender views the available parcel tracking information. No parcel information is modified. ]  
 **Related FRs:** [ FR-01 ]  
 
+### UC-03: [Rider Access the Assignment Information]  
+**Primary actor:** [ Rider ]   Trigger: [ Rider logged in to view the assignment and check for the assignment information ]  
+**Preconditions:** [ The assigned task is exist. ]  
+**Main success flow:** 1. [ Rider logged in to the system ] 2. [ The system show the list of assigned pickup ] 3. [ Rider click at one specific task ] 4. [ System displays more information of the selected task ] 5.[ Rider view the customer's contact information ]  
+**Alternate :** A1: No task is assigned to the rider → System displays "No assignment right now".  
+**Postconditions:** [ Rider views the list of assignment and the detail of that pickup information include the contact of customer ]  
+**Related FRs:** [ FR-02, FR-03 ]  
+
 ## ### 7. Non-functional requirements A
 Instructor/student prompt: Specify measurable qualities or constraints; state how to verify them.
 
