@@ -1,5 +1,5 @@
 
-# Week 13 — Section C: Reliability and Fault Analysis
+# Section C: Reliability and Fault Analysis
 
 **Project:** LAAM Express  
 **Course:** CBE205 — Software Engineering  
