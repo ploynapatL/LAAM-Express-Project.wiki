@@ -1,6 +1,27 @@
 
 # LAAM Express — Requirements (Sprint 1–2)
 
+
+### Sprint 2 Scope and Assumptions
+
+Sprint 2 focuses on:
+- US02: Viewing scheduled pickup assignments.
+- US03: Accessing customer contact information associated with pickup assignments.
+
+Login, user registration, and the implementation of a complete
+authentication system are outside the scope of Sprint 2.
+
+For demonstration and testing, the environment will provide a
+preconfigured rider identity and assignment data.
+
+The application is expected to correctly associate pickup
+assignments and customer contact information with the rider
+identity supplied by this environment.
+
+These assumptions do not imply that production authentication
+and authorization mechanisms have been implemented or verified.
+
+
 ## Scope
 This document defines testable requirements for:
 - US01: Parcel Tracking (Sprint 1)
