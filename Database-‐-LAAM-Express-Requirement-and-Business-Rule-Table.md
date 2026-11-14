@@ -1,33 +1,21 @@
 
-# Requirement Table
+# Functional Requirement Table
 
-| Requirement ID | Requirement Description | Related Business Rule | Entity | Relationship | Cardinality |
-|---|---|---|---|---|---|
-| REQ-01 | The system shall store customer information. | — | TBD | TBD | TBD |
-| REQ-02 | The system shall store employee and branch information. | — | TBD | TBD | TBD |
-| REQ-03 | The system shall allow customers or counter staff to create orders. | BR-01 | TBD | TBD | TBD |
-| REQ-04 | Orders shall contain sender, receiver, and shipment information. | BR-01 | TBD | TBD | TBD |
-| REQ-05 | The system shall automatically generate a tracking number when an order is created. | BR-02 (Partial) | TBD | TBD | TBD |
-| REQ-06 | Each tracking number shall be unique. | BR-02 | TBD | TBD | TBD |
-| REQ-07 | The system shall store parcel information including weight, dimensions, and parcel type. | BR-03, BR-04 | TBD | TBD | TBD |
-| REQ-08 | The system shall calculate shipping fees based on weight, dimensions, destination, and service type. | BR-03 | TBD | TBD | TBD |
-| REQ-09 | Payment shall be completed before an order is finalized. | — | TBD | TBD | TBD |
-| REQ-10 | The system shall store payment information for each order. | — | TBD | TBD | TBD |
-| REQ-11 | The system shall support Cash-on-Delivery (COD) services. | BR-11, BR-12, BR-13 | TBD | TBD | TBD |
-| REQ-12 | The system shall store COD settlement information. | BR-11, BR-12 | TBD | TBD | TBD |
-| REQ-13 | The system shall support parcel pickup requests. | BR-05, BR-06 | TBD | TBD | TBD |
-| REQ-14 | The system shall store pickup date, time, and location information. | BR-05 (Partial) | TBD | TBD | TBD |
-| REQ-15 | The system shall maintain the current parcel status. | BR-07 | TBD | TBD | TBD |
-| REQ-16 | The system shall record parcel status history. | BR-07, BR-08 | TBD | TBD | TBD |
-| REQ-17 | Each status update shall include timestamp, location, and employee information. | BR-08 | TBD | TBD | TBD |
-| REQ-18 | The system shall store delivery information. | BR-09, BR-10 | TBD | TBD | TBD |
-| REQ-19 | Successful deliveries shall require proof of delivery. | BR-09 | TBD | TBD | TBD |
-| REQ-20 | The system shall support coupon usage. | BR-14, BR-15 | TBD | TBD | TBD |
-| REQ-21 | An order may use at most one coupon. | BR-14 | TBD | TBD | TBD |
-| REQ-22 | The system shall support membership discounts. | BR-15 | TBD | TBD | TBD |
-| REQ-23 | A customer may place multiple orders. | — | TBD | TBD | TBD |
-| REQ-24 | Employees shall have role-based access permissions. | BR-17 | TBD | TBD | TBD |
-| REQ-25 | Customers shall access only their own data. | BR-16 (Partial) | TBD | TBD | TBD |
+
+# LAAM Express — Functional Requirements
+
+| ID | Functional Requirement | Related Business Rule | ER Entities / Relationships | Database Implementation |
+|---|---|---|---|---|
+| FR-01 | Track a parcel using its tracking number | BR-02, BR-07, BR-08 | | |
+| FR-02 | View scheduled pickup appointments | BR-05 | | |
+| FR-03 | Access contact details for assigned deliveries or pickups | BR-17 | | |
+| FR-04 | Update parcel delivery status | BR-07, BR-08 | | |
+| FR-05 | Confirm successful delivery | BR-09 | | |
+| FR-06 | Validate special parcel services | BR-04 | | |
+| FR-07 | Manage COD transactions | BR-11, BR-12, BR-13 | | |
+| FR-08 | Apply coupon discounts | BR-14, BR-15 | | |
+| FR-09 | Manage customer orders | N/A | | |
+| FR-10 | Record parcel payments | N/A | | |
 
 
 # Business Rule Table
