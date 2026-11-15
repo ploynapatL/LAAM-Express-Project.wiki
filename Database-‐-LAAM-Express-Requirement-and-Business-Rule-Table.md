@@ -7,12 +7,12 @@
 | ID | Functional Requirement | Related Business Rule | ER Entities / Relationships | Database Implementation |
 |---|---|---|---|---|
 | FR-01 | Track a parcel using its tracking number | BR-02, BR-07, BR-08 | Parcel (1) → Parcel_Status_History (1..*) |parcel.tracking_number UNIQUE, parcel.current_status, parcel_status_history.parcel_id FK, update_parcel_status(), Tracking JOIN (queries.sql)|
-| FR-02 | View scheduled pickup appointments | BR-05 | | |
-| FR-03 | Access contact details for assigned deliveries or pickups | BR-17 | | |
-| FR-04 | Update parcel delivery status | BR-07, BR-08 | | |
-| FR-05 | Confirm successful delivery | BR-09 | | |
-| FR-06 | Validate special parcel services | BR-04 | | |
-| FR-07 | Manage COD transactions | BR-11, BR-12, BR-13 | | |
+| FR-02 | View scheduled pickup appointments | BR-05 |Employee (1) → Pickup (0..), Pickup (1) → Order (0..)|pickup.employee_id (FK), appointment_date (NOT NULL), appointment_time (NOT NULL), pickup_result (CHECK), orders.pickup_id (FK). Pickup Schedule JOIN in queries.sql.|
+| FR-03 | Access contact details for assigned deliveries or pickups | BR-17 |Employee 1:M Pickup; Employee 1:M Delivery; Customer 1:M Order|pickup.employee_id FK, delivery.employee_id FK, orders.sender_phone, receiver_phone, sender_address, receiver_address; Rider Contact JOIN (queries.sql)|
+| FR-04 | Update parcel delivery status | BR-07, BR-08 |Parcel 1:M Parcel_Status_History; Employee 1:M Parcel_Status_History |parcel.current_status, parcel_status_history.parcel_id FK, employee_id FK, status, timestamp, location; update_parcel_status() function; trg_validate_parcel_status_change trigger|
+| FR-05 | Confirm successful delivery | BR-09 |Parcel 1:M Delivery; Employee 1:M Delivery|delivery.parcel_id FK, employee_id FK, delivery_status, delivery_date, proof_of_delivery; chk_delivery_proof CHECK, chk_delivered_date CHECK |
+| FR-06 | Validate special parcel services | BR-04 |Order 1:1 Parcel |parcel.order_id (FK, UNIQUE, NOT NULL), parcel.parcel_type (CHECK), orders.service_type (CHECK); trg_validate_parcel_service, trg_validate_order_service |
+| FR-07 | Manage COD transactions | BR-11, BR-12, BR-13 |Order (1) → COD (0..1) |cod.order_id (FK, UNIQUE), cod_amount, collected_amount, settlement_amount, settlement_date, settlement_status (CHECK); trg_cancel_cod_on_failed_delivery; COD Summary JOIN (queries.sql) |
 | FR-08 | Apply coupon discounts | BR-14, BR-15 | | |
 | FR-09 | Manage customer orders | N/A | | |
 | FR-10 | Record parcel payments | N/A | | |
