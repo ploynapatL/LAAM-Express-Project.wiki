@@ -6,7 +6,7 @@
 
 | ID | Functional Requirement | Related Business Rule | ER Entities / Relationships | Database Implementation |
 |---|---|---|---|---|
-| FR-01 | Track a parcel using its tracking number | BR-02, BR-07, BR-08 | | |
+| FR-01 | Track a parcel using its tracking number | BR-02, BR-07, BR-08 | Parcel (1) → Parcel_Status_History (1..*) |parcel.tracking_number UNIQUE, parcel.current_status, parcel_status_history.parcel_id FK, update_parcel_status(), Tracking JOIN (queries.sql)|
 | FR-02 | View scheduled pickup appointments | BR-05 | | |
 | FR-03 | Access contact details for assigned deliveries or pickups | BR-17 | | |
 | FR-04 | Update parcel delivery status | BR-07, BR-08 | | |
